@@ -20,13 +20,13 @@ class DailyMean {
 
 class Forecast {
   final double currentTemperature;
-  final int wheatherCode;
+  final int weatherCode;
   final List<HourlyTemperature> todayHours;
   final List<DailyMean> nextDays;
 
   const Forecast({
     required this.currentTemperature,
-    required this.wheatherCode,
+    required this.weatherCode,
     required this.todayHours,
     required this.nextDays
   });
