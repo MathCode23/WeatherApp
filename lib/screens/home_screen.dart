@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:weather_app/data/demo_data.dart';
-import 'package:weather_app/weather_codes.dart';
+import 'package:weather_app/widgets/placeforecast_list.dart';
 
 class HomeScreen extends StatelessWidget {
-  final PlaceForecast placeForecast = demoData[0];
+  final List<PlaceForecast> placeForecasts = demoData;
 
   HomeScreen({ super.key });
 
@@ -13,12 +13,7 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
           title: Text("Météo"),
         ),
-          body: Card(
-              child: ListTile(
-              title: Text(placeForecast.place.name),
-              subtitle: Text("${placeForecast.forecast.currentTemperature.round()} °C · ${describeWeather(placeForecast.forecast.weatherCode)}")
-            ),
-          ),
-      );
+      body: PlaceForecastList(placeForecasts: placeForecasts),
+    );
   }
 }

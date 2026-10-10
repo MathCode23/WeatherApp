@@ -1,0 +1,19 @@
+import 'package:flutter/material.dart';
+import 'package:weather_app/data/demo_data.dart';
+import 'package:weather_app/widgets/placeforecast_card.dart';
+
+class PlaceForecastList extends StatelessWidget {
+  final List<PlaceForecast> placeForecasts;
+
+  const PlaceForecastList({ super.key, required this.placeForecasts });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: List.generate( 
+        placeForecasts.length,
+        (i) => PlaceForecastCard(placeForecast: placeForecasts[i]),
+      ),
+    );
+  }
+}
