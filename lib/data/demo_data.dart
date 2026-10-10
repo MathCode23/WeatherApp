@@ -13,7 +13,7 @@ final demoData = [
     const Place(name: 'Saint-Etienne', latitude: 45.43, longitude: 4.39),
     Forecast(
       currentTemperature: 18.5,
-      wheatherCode: 61,
+      weatherCode: 61,
       todayHours: const [
         HourlyTemperature(hour: 8, temperature: 15.5),
         HourlyTemperature(hour: 12, temperature: 17.2),
@@ -33,7 +33,7 @@ final demoData = [
     const Place(name: 'Paris', latitude: 48.86, longitude: 2.35),
     Forecast(
       currentTemperature: 21.0,
-      wheatherCode: 1,
+      weatherCode: 1,
       todayHours: const [
         HourlyTemperature(hour: 8, temperature: 18.0),
         HourlyTemperature(hour: 12, temperature: 21.0),
@@ -53,7 +53,7 @@ final demoData = [
     const Place(name: 'Lyon', latitude: 45.76, longitude: 4.84),
     Forecast(
       currentTemperature: 19.0,
-      wheatherCode: 3,
+      weatherCode: 3,
       todayHours: const [
         HourlyTemperature(hour: 8, temperature: 16.0),
         HourlyTemperature(hour: 12, temperature: 19.0),
@@ -73,7 +73,7 @@ final demoData = [
     const Place(name: 'Marseille', latitude: 43.3, longitude: 5.4),
     Forecast(
       currentTemperature: 25.0,
-      wheatherCode: 2,
+      weatherCode: 2,
       todayHours: const [
         HourlyTemperature(hour: 8, temperature: 22.0),
         HourlyTemperature(hour: 12, temperature: 25.0),
