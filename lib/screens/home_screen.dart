@@ -3,7 +3,7 @@ import 'package:weather_app/data/demo_data.dart';
 import 'package:weather_app/widgets/placeforecast_card.dart';
 
 class HomeScreen extends StatelessWidget {
-  final PlaceForecast placeForecast = demoData[0];
+  final List<PlaceForecast> placeForecasts = demoData;
 
   HomeScreen({ super.key });
 
@@ -13,7 +13,12 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
           title: Text("Météo"),
         ),
-          body: PlaceForecastCard(placeForecast: placeForecast),
+          body: Column(
+            children: List.generate( 
+              placeForecasts.length,
+              (i) => PlaceForecastCard(placeForecast: placeForecasts[i]),
+            ),
+          ),
       );
   }
 }
