@@ -73,7 +73,7 @@ final demoData = [
     const Place(name: 'Marseille', latitude: 43.3, longitude: 5.4),
     Forecast(
       currentTemperature: 25.0,
-      weatherCode: 2,
+      weatherCode: 99,
       todayHours: const [
         HourlyTemperature(hour: 8, temperature: 22.0),
         HourlyTemperature(hour: 12, temperature: 25.0),
@@ -85,6 +85,30 @@ final demoData = [
         (i) => DailyMean(
           date: DateTime.now().add(Duration(days: i + 1)),
           temperature: 20.0 + i
+        ),
+      ),
+    ),
+  ),
+  PlaceForecast(
+    const Place(
+      name: 'Toulouse',
+      latitude: 43.6047,
+      longitude: 1.4442,
+    ),
+    Forecast(
+      currentTemperature: 27.0,
+      weatherCode: 0,
+      todayHours: const [
+        HourlyTemperature(hour: 8, temperature: 21.0),
+        HourlyTemperature(hour: 12, temperature: 27.0),
+        HourlyTemperature(hour: 18, temperature: 29.0),
+        HourlyTemperature(hour: 20, temperature: 25.0),
+      ],
+      nextDays: List.generate(
+        7,
+        (i) => DailyMean(
+          date: DateTime.now().add(Duration(days: i + 1)),
+          temperature: 22.0 + i,
         ),
       ),
     ),
