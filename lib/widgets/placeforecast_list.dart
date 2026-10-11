@@ -9,11 +9,13 @@ class PlaceForecastList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: List.generate( 
-        placeForecasts.length,
-        (i) => PlaceForecastCard(placeForecast: placeForecasts[i]),
-      ),
+    return SingleChildScrollView(
+      child: Column(
+        children: List.generate( 
+          placeForecasts.length,
+          (i) => PlaceForecastCard(placeForecast: placeForecasts[i]),
+        ),
+    )
     );
   }
 }
