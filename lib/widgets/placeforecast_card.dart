@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:weather_app/data/demo_data.dart';
 import 'package:weather_app/weather_codes.dart';
+import 'package:weather_app/format_temperature.dart';
 
 class PlaceForecastCard extends StatefulWidget {
   final PlaceForecast placeForecast;
+  final bool useCelsius;
 
-  const PlaceForecastCard({ super.key, required this.placeForecast });
+  const PlaceForecastCard({ super.key, required this.placeForecast, required this.useCelsius });
 
   @override
   State<PlaceForecastCard> createState() => _PlaceForecastCardState();
@@ -27,17 +29,17 @@ class _PlaceForecastCardState extends State<PlaceForecastCard> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(widget.placeForecast.place.name),
-              Text("${widget.placeForecast.forecast.currentTemperature.round()} °C · ${describeWeather(widget.placeForecast.forecast.weatherCode)}"),
+              Text("${formatTemperature(widget.placeForecast.forecast.currentTemperature, widget.useCelsius)} · ${describeWeather(widget.placeForecast.forecast.weatherCode)}"),
               Row(
                 children: [for (final h in widget.placeForecast.forecast.todayHours) 
-                  Expanded(child: Column(children: [Text("${h.hour}h"), Text("${h.temperature.round()}°C")]))
+                  Expanded(child: Column(children: [Text("${h.hour}h"), Text(formatTemperature(h.temperature, widget.useCelsius))]))
                 ]
               ),
               if (showNextDays) ...[
                 Divider(),
                 Row(
                   children: [for (final d in widget.placeForecast.forecast.nextDays) 
-                    Expanded(child: Column(children: [Text("${d.date.day}/${d.date.month}"), Text("${d.temperature.round()}°C")]))
+                    Expanded(child: Column(children: [Text("${d.date.day}/${d.date.month}"), Text(formatTemperature(d.temperature, widget.useCelsius))]))
                   ]
                 ),
               ]
