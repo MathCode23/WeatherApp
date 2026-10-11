@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:weather_app/data/demo_data.dart';
 import 'package:weather_app/weather_codes.dart';
 import 'package:weather_app/format_temperature.dart';
+import 'package:intl/intl.dart';
 
 class PlaceForecastCard extends StatefulWidget {
   final PlaceForecast placeForecast;
   final bool useCelsius;
+  final DateFormat dateFormat = DateFormat('EEE', 'fr_FR');
 
-  const PlaceForecastCard({ super.key, required this.placeForecast, required this.useCelsius });
+  PlaceForecastCard({ super.key, required this.placeForecast, required this.useCelsius });
 
   @override
   State<PlaceForecastCard> createState() => _PlaceForecastCardState();
@@ -39,7 +41,7 @@ class _PlaceForecastCardState extends State<PlaceForecastCard> {
                 Divider(),
                 Row(
                   children: [for (final d in widget.placeForecast.forecast.nextDays) 
-                    Expanded(child: Column(children: [Text("${d.date.day}/${d.date.month}"), Text(formatTemperature(d.temperature, widget.useCelsius))]))
+                    Expanded(child: Column(children: [Text(widget.dateFormat.format(d.date)), Text(formatTemperature(d.temperature, widget.useCelsius))]))
                   ]
                 ),
               ]
