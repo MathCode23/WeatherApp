@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:weather_app/data/demo_data.dart';
-import 'package:weather_app/widgets/placeforecast_list.dart';
+import 'package:weather_app/widgets/weather_list.dart';
+import 'package:weather_app/models/place.dart';
 
 class HomeScreen extends StatefulWidget {
-  final List<PlaceForecast> placeForecasts = demoData;
 
-  HomeScreen({ super.key });
+  const HomeScreen({ super.key });
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  List<Place> places = initialPlaces;
   bool useCelsius = true;
 
   @override
@@ -28,7 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ]
         ),
-      body: PlaceForecastList(placeForecasts: widget.placeForecasts, useCelsius: useCelsius),
+      body: WeatherList(places: places, useCelsius: useCelsius),
     );
   }
 }
