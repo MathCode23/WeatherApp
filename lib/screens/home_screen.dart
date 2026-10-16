@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:weather_app/data/demo_data.dart';
 import 'package:weather_app/widgets/weather_list.dart';
 import 'package:weather_app/models/place.dart';
+import 'package:weather_app/screens/settings_screen.dart';
 
 class HomeScreen extends StatefulWidget {
 
@@ -22,9 +23,18 @@ class _HomeScreenState extends State<HomeScreen> {
           title: Text("Météo"),
           actions: [
             IconButton(
-              icon: Icon(Icons.settings),
+              icon: Icon(Icons.thermostat),
               onPressed:() {
                 setState(() { useCelsius = !useCelsius; });
+              },
+            ),
+            IconButton(
+              icon: Icon(Icons.settings),
+              onPressed:() {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => SettingsScreen())
+                );
               },
             ),
           ]
