@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:weather_app/models/place.dart';
+import 'package:weather_app/widgets/localisation_card.dart';
 
 class LocalisationList extends StatelessWidget {
   final List<Place> localisations;
@@ -11,10 +12,7 @@ class LocalisationList extends StatelessWidget {
     return Column(
       children: List.generate(
         localisations.length,
-        (i) => ListTile(
-          title: Text(localisations[i].name),
-          subtitle: Text("${localisations[i].latitude}, ${localisations[i].longitude}")
-          )
+        (i) => LocalisationCard(localisation: localisations[i])
       ),
     );
   }
