@@ -4,18 +4,18 @@ import 'package:weather_app/weather_codes.dart';
 import 'package:weather_app/format_temperature.dart';
 import 'package:intl/intl.dart';
 
-class PlaceForecastCard extends StatefulWidget {
+class WeatherCard extends StatefulWidget {
   final PlaceForecast placeForecast;
   final bool useCelsius;
   final DateFormat dateFormat = DateFormat('EEE', 'fr_FR');
 
-  PlaceForecastCard({ super.key, required this.placeForecast, required this.useCelsius });
+  WeatherCard({ super.key, required this.placeForecast, required this.useCelsius });
 
   @override
-  State<PlaceForecastCard> createState() => _PlaceForecastCardState();
+  State<WeatherCard> createState() => _WeatherCardState();
 }
 
-class _PlaceForecastCardState extends State<PlaceForecastCard> {
+class _WeatherCardState extends State<WeatherCard> {
   bool showNextDays = false;
 
   @override

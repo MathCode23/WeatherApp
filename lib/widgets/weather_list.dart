@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:weather_app/data/demo_data.dart';
-import 'package:weather_app/widgets/placeforecast_card.dart';
+import 'package:weather_app/widgets/weather_card.dart';
 
-class PlaceForecastList extends StatelessWidget {
+class WeatherList extends StatelessWidget {
   final List<PlaceForecast> placeForecasts;
   final bool useCelsius;
 
-  const PlaceForecastList({ super.key, required this.placeForecasts, required this.useCelsius });
+  const WeatherList({ super.key, required this.placeForecasts, required this.useCelsius });
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +14,7 @@ class PlaceForecastList extends StatelessWidget {
       child: Column(
         children: List.generate( 
           placeForecasts.length,
-          (i) => PlaceForecastCard(placeForecast: placeForecasts[i], useCelsius: useCelsius),
+          (i) => WeatherCard(placeForecast: placeForecasts[i], useCelsius: useCelsius),
         ),
     )
     );
