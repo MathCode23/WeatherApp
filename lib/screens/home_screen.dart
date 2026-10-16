@@ -4,17 +4,16 @@ import 'package:weather_app/widgets/weather_list.dart';
 import 'package:weather_app/models/place.dart';
 
 class HomeScreen extends StatefulWidget {
-  final List<PlaceForecast> placeForecasts = demoData;
 
-  HomeScreen({ super.key });
+  const HomeScreen({ super.key });
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  List<Place> places = initialPlaces;
   bool useCelsius = true;
-  List<Place> localisations = initialPlaces;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +29,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ]
         ),
-      body: WeatherList(placeForecasts: widget.placeForecasts, useCelsius: useCelsius),
+      body: WeatherList(places: places, useCelsius: useCelsius),
     );
   }
 }

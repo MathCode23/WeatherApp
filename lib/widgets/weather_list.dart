@@ -1,20 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:weather_app/data/demo_data.dart';
 import 'package:weather_app/widgets/weather_card.dart';
+import 'package:weather_app/models/place.dart';
 
 class WeatherList extends StatelessWidget {
-  final List<PlaceForecast> placeForecasts;
+  final List<Place> places;
   final bool useCelsius;
 
-  const WeatherList({ super.key, required this.placeForecasts, required this.useCelsius });
+  const WeatherList({ super.key, required this.useCelsius, required this.places });
 
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Column(
         children: List.generate( 
-          placeForecasts.length,
-          (i) => WeatherCard(placeForecast: placeForecasts[i], useCelsius: useCelsius),
+          places.length,
+          (i) => WeatherCard(forecast: fakeForecast(), place: places[i], useCelsius: useCelsius),
         ),
     )
     );
