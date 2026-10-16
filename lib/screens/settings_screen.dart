@@ -3,23 +3,21 @@ import 'package:weather_app/models/place.dart';
 import 'package:weather_app/widgets/localisation_list.dart';
 
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({ super.key });
+  final List<Place> localisations;
+  final Function(Place) deleteLocalisation;
+
+  const SettingsScreen({ super.key, required this.localisations, required this.deleteLocalisation });
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  List<Place> localisations = [
-    Place(name: "Saint-Etienne", latitude: 42.34, longitude: 3.44),
-    Place(name: "Paris", latitude: 48.85, longitude: 2.35),
-    Place(name: "Marseille", latitude: 43.29, longitude: 5.37),
-  ];
 
   void deleteLocalisation(Place localisation) {
     setState(() {
-      localisations.remove(localisation);
-    });
+      widget.deleteLocalisation(localisation);
+    },);
   }
 
   @override
@@ -28,7 +26,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       appBar: AppBar(
         title: Text("Localisations"),
         ),
-      body: LocalisationList(localisations: localisations, deleteLocalisation: deleteLocalisation),
+      body: LocalisationList(localisations: widget.localisations, deleteLocalisation: deleteLocalisation),
     );
   }
 }
