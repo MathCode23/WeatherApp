@@ -1,7 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:weather_app/models/place.dart';
+import 'package:weather_app/widgets/localisation_list.dart';
 
 class SettingsScreen extends StatelessWidget {
-  const SettingsScreen({ super.key });
+  final List<Place> localisations = [
+    Place(name: "Saint-Etienne", latitude: 42.34, longitude: 3.44),
+    Place(name: "Paris", latitude: 48.85, longitude: 2.35),
+    Place(name: "Marseille", latitude: 43.29, longitude: 5.37),
+  ];
+
+  SettingsScreen({ super.key });
 
   @override
   Widget build(BuildContext context) {
@@ -9,13 +17,7 @@ class SettingsScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text("Localisations"),
         ),
-      body: Card(
-        child: ListTile(
-          title: Text("Saint-Etienne"),
-          subtitle: Text("42.34, 3.44"),
-          trailing: Icon(Icons.delete),
-        )
-      )
+      body: LocalisationList(localisations: localisations),
     );
   }
 }
