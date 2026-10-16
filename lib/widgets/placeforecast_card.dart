@@ -47,8 +47,8 @@ class _PlaceForecastCardState extends State<PlaceForecastCard> {
               ]
             ]
           ),
+        ),
       ),
-    ),
     );
   }
 }
