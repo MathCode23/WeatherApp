@@ -4,15 +4,16 @@ import 'package:weather_app/widgets/localisation_card.dart';
 
 class LocalisationList extends StatelessWidget {
   final List<Place> localisations;
+  final Function(Place) deleteLocalisation;
 
-  const LocalisationList({ super.key, required this.localisations });
+  const LocalisationList({ super.key, required this.localisations, required this.deleteLocalisation  });
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: List.generate(
         localisations.length,
-        (i) => LocalisationCard(localisation: localisations[i])
+        (i) => LocalisationCard(localisation: localisations[i], deleteLocalisation: deleteLocalisation)
       ),
     );
   }
