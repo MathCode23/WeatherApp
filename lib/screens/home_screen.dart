@@ -16,6 +16,12 @@ class _HomeScreenState extends State<HomeScreen> {
   List<Place> places = initialPlaces;
   bool useCelsius = true;
 
+  void deleteLocalisation(Place localisation) {
+    setState(() {
+      places.remove(localisation);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -33,7 +39,7 @@ class _HomeScreenState extends State<HomeScreen> {
               onPressed:() {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => SettingsScreen())
+                  MaterialPageRoute(builder: (context) => SettingsScreen(localisations: places, deleteLocalisation: deleteLocalisation))
                 );
               },
             ),
