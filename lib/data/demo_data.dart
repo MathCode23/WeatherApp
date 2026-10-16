@@ -5,7 +5,7 @@ class PlaceForecast {
   final Place place;
   final Forecast forecast;
 
-  const PlaceForecast(this.place, this.forecast); 
+  const PlaceForecast(this.place, this.forecast);
 }
 
 final demoData = [
@@ -113,4 +113,30 @@ final demoData = [
       ),
     ),
   ),
+];
+
+Forecast fakeForecast() {
+  return Forecast(
+    currentTemperature: 18.5,
+    weatherCode: 61,
+    todayHours: const [
+      HourlyTemperature(hour: 8, temperature: 15.5),
+      HourlyTemperature(hour: 12, temperature: 17.2),
+      HourlyTemperature(hour: 18, temperature: 19.0),
+      HourlyTemperature(hour: 20, temperature: 17.3),
+    ],
+    nextDays: List.generate(
+      7,
+      (i) => DailyMean(
+        date: DateTime.now().add(Duration(days: i + 1)),
+        temperature: 10.0 + i,
+      )
+    )
+  );
+}
+
+List<Place> initialPlaces = [
+  const Place(name: 'Saint-Etienne', latitude: 45.43, longitude: 4.39),
+  const Place(name: 'Paris', latitude: 48.86, longitude: 2.35),
+  const Place(name: 'Lyon', latitude: 45.76, longitude: 4.84),
 ];
