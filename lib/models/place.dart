@@ -17,8 +17,8 @@ class Place {
 
   factory Place.fromJson(Map<String, dynamic> json) => Place(
     name: json['name'] as String,
-    latitude: json['latitude'] as double,
-    longitude: json['longitude'] as double,
+    latitude: (json['latitude'] as num).toDouble(),
+    longitude: (json['longitude'] as num).toDouble(),
   );
 }
 
