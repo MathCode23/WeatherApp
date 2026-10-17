@@ -22,6 +22,12 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
+  void addLocalisation(Place localisation) {
+    setState(() {
+      places.add(localisation);
+    },);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -39,7 +45,7 @@ class _HomeScreenState extends State<HomeScreen> {
               onPressed:() {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => SettingsScreen(localisations: places, deleteLocalisation: deleteLocalisation))
+                  MaterialPageRoute(builder: (context) => SettingsScreen(localisations: places, deleteLocalisation: deleteLocalisation, addLocalisation: addLocalisation))
                 );
               },
             ),
