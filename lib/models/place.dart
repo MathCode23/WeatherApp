@@ -8,6 +8,18 @@ class Place {
     required this.latitude,
     required this.longitude
   });
+
+  Map<String, dynamic> toJson() => {
+    'name': name,
+    'latitude': latitude,
+    'longitude': longitude,
+  };
+
+  factory Place.fromJson(Map<String, dynamic> json) => Place(
+    name: json['name'] as String,
+    latitude: json['latitude'] as double,
+    longitude: json['longitude'] as double,
+  );
 }
 
 final saintEtienne = Place(name: 'Saint-Etienne', latitude: 45.43, longitude: 4.39);
