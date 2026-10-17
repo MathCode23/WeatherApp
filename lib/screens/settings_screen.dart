@@ -5,21 +5,28 @@ import 'package:weather_app/widgets/localisation_list.dart';
 class SettingsScreen extends StatefulWidget {
   final List<Place> localisations;
   final Function(Place) deleteLocalisation;
+  final Function(Place) addLocalisation;
 
-  const SettingsScreen({ super.key, required this.localisations, required this.deleteLocalisation });
+  const SettingsScreen({ super.key, required this.localisations, required this.deleteLocalisation, required this.addLocalisation });
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  var nameController = TextEditingController();
-  var latitudeController = TextEditingController();
-  var longitudeController = TextEditingController();
+  final TextEditingController nameController = TextEditingController();
+  final TextEditingController latitudeController = TextEditingController();
+  final TextEditingController longitudeController = TextEditingController();
 
   void deleteLocalisation(Place localisation) {
     setState(() {
       widget.deleteLocalisation(localisation);
+    },);
+  }
+
+  void addLocalisation(Place localisation) {
+    setState(() {
+      widget.addLocalisation(localisation);
     },);
   }
 
@@ -66,6 +73,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       Navigator.pop(context);
                     },
                     child: Text("Annuler"),
+                  ),
+                  TextButton(
+                    onPressed: () {
+                      // Add the new localisation to the list
+                      final String name = nameController.text;
+                      final double? latitude = double.tryParse(latitudeController.text);
+                      final double? longitude = double.tryParse(longitudeController.text);
+                      if (name.isNotEmpty && latitude != null && longitude != null) {
+                        final Place newLocalisation = Place(name: name, latitude: latitude, longitude: longitude);
+                        addLocalisation(newLocalisation);
+                      }
+                      Navigator.pop(context);
+                    },
+                    child: Text("Ajouter"),
                   ),
                 ],
               );
