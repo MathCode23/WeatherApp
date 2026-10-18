@@ -34,8 +34,8 @@ class Forecast {
   factory Forecast.fromJson(Map<String, dynamic> json) {
     // Extract the main structure of the JSON object
     final current = json['current'] as Map<String, dynamic>;
-    final hourly = json['hourly'] as Map<String, List<dynamic>>;
-    final daily = json['daily'] as Map<String, List<dynamic>>;
+    final hourly = json['hourly'] as Map<String, dynamic>;
+    final daily = json['daily'] as Map<String, dynamic>;
 
     // Extract current temperature and weather code
     final double currentTemperature = (current['temperature_2m'] as num).toDouble();
@@ -49,7 +49,7 @@ class Forecast {
     final hourlyTemperatures = hourly['temperature_2m'] as List<dynamic>;
     
     for (int i = 0; i < hourlyTimes.length; i++) {
-      final DateTime date = DateTime.parse(hourlyTemperatures[i] as String);
+      final DateTime date = DateTime.parse(hourlyTimes[i] as String);
       if (date.day == DateTime.now().day && hoursToExtract.contains(date.hour)) {
         todayHours.add(
           HourlyTemperature(hour: (date.hour as num).toInt(), temperature: (hourlyTemperatures[i] as num).toDouble())

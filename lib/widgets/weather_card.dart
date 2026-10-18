@@ -11,7 +11,7 @@ class WeatherCard extends StatefulWidget {
   final bool useCelsius;
   final DateFormat dateFormat = DateFormat('EEE', 'fr_FR');
 
-  WeatherCard({ super.key, required this.forecast, required this.place, required this.useCelsius });
+  WeatherCard({ super.key, required this.place, required this.forecast, required this.useCelsius });
 
   @override
   State<WeatherCard> createState() => _WeatherCardState();
