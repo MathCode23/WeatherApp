@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:weather_app/data/demo_data.dart';
-import 'package:weather_app/widgets/weather_card.dart';
 import 'package:weather_app/models/place.dart';
+import 'package:weather_app/widgets/forecast_card.dart';
 
 class WeatherList extends StatelessWidget {
   final List<Place> places;
@@ -15,7 +14,7 @@ class WeatherList extends StatelessWidget {
       child: Column(
         children: List.generate( 
           places.length,
-          (i) => WeatherCard(forecast: fakeForecast(), place: places[i], useCelsius: useCelsius),
+          (i) => ForecastCard(key: ValueKey('${places[i].latitude}*${places[i].longitude}'), place: places[i], useCelsius: useCelsius),
         ),
     )
     );
