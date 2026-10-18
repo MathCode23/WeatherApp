@@ -3,6 +3,7 @@ import 'package:weather_app/data/demo_data.dart';
 import 'package:weather_app/widgets/weather_list.dart';
 import 'package:weather_app/models/place.dart';
 import 'package:weather_app/screens/settings_screen.dart';
+import 'package:weather_app/services/storage.dart';
 
 class HomeScreen extends StatefulWidget {
 
@@ -16,15 +17,37 @@ class _HomeScreenState extends State<HomeScreen> {
   List<Place> places = initialPlaces;
   bool useCelsius = true;
 
-  void deleteLocalisation(Place localisation) {
+  Future<void> deleteLocalisation(Place localisation) async {
     setState(() {
       places.remove(localisation);
     });
+    await savePlaces(places);
   }
 
-  void addLocalisation(Place localisation) {
+  Future<void> addLocalisation(Place localisation) async {
     setState(() {
       places.add(localisation);
+    },);
+    await savePlaces(places);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _loadPlaces();
+  }
+
+  Future<void> _loadPlaces() async {
+    // Get places from stored SharedPreferences
+    // Don't forget to use setState to update widgets with new data!
+    final List<Place> loadedPlaces = await loadPlaces();
+
+    setState(() {
+      if (loadedPlaces.isNotEmpty) {
+        places = loadedPlaces;
+      }
+      // If loadedPlaces is empty, we keep the initialPlaces as default
+      // places = loadedPlaces.isEmpty ? initialPlaces : loadedPlaces;
     },);
   }
 
@@ -42,8 +65,8 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             IconButton(
               icon: Icon(Icons.settings),
-              onPressed:() {
-                Navigator.push(
+              onPressed:() async {
+                await Navigator.push(
                   context,
                   MaterialPageRoute(builder: (context) => SettingsScreen(localisations: places, deleteLocalisation: deleteLocalisation, addLocalisation: addLocalisation))
                 );
