@@ -65,14 +65,6 @@ flutter run -d emulator-5554     # Émulateur Android (remplacez par l'ID affich
 
 Pour lancer les deux en parallèle, utilisez deux terminaux distincts.
 
-## 5. Commandes utiles pendant l'exécution
-
-| Touche | Action |
-| ------ | ------ |
-| `r`    | Hot reload (applique les modifications sans perdre l'état) |
-| `R`    | Hot restart (redémarre l'application) |
-| `q`    | Quitter l'application |
-
 ## Structure du projet
 
 ```
