@@ -30,7 +30,16 @@ class _ForecastCardState extends State<ForecastCard> {
       builder: (context, snapshot) {
         // 1. The Future failed
         if (snapshot.hasError) {
-          return Text("Impossible de télécharger la prévision: ${snapshot.error}");
+          return Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: ListTile(
+                leading: Icon(Icons.wifi_off, color: Colors.red),
+                title: Text('Impossible de récupérer les données météo pour ${widget.place.name}.'),
+                subtitle: Text('Vérifiez votre connexion internet et réessayez.'),
+              ),
+            ),
+          );
         }
         // 2. The Future is not completed yet
         if (!snapshot.hasData) {
