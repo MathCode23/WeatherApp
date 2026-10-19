@@ -33,6 +33,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false, // Prevents the keyboard from resizing the screen
       appBar: AppBar(
         title: Text("Localisations"),
         ),
@@ -45,27 +46,30 @@ class _SettingsScreenState extends State<SettingsScreen> {
             builder: (context) {
               return AlertDialog(
                 title: Text("Ajouter une ville"),
-                content: Column(
-                  children: [
-                    TextField(
-                      controller: nameController,
-                      decoration: InputDecoration(
-                        labelText: "Nom de la ville",
+                content: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      TextField(
+                        controller: nameController,
+                        decoration: InputDecoration(
+                          labelText: "Nom de la ville",
+                        ),
                       ),
-                    ),
-                    TextField(
-                      controller: latitudeController,
-                      decoration: InputDecoration(
-                        labelText: "Latitude",
+                      TextField(
+                        controller: latitudeController,
+                        decoration: InputDecoration(
+                          labelText: "Latitude",
+                        ),
                       ),
-                    ),
-                    TextField(
-                      controller: longitudeController,
-                      decoration: InputDecoration(
-                        labelText: "Longitude",
-                      )
-                    ),
-                  ],
+                      TextField(
+                        controller: longitudeController,
+                        decoration: InputDecoration(
+                          labelText: "Longitude",
+                        )
+                      ),
+                    ],
+                  )
                 ),
                 actions: [
                   TextButton(
