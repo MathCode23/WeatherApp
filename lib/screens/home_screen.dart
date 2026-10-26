@@ -4,6 +4,7 @@ import 'package:weather_app/widgets/weather_list.dart';
 import 'package:weather_app/models/place.dart';
 import 'package:weather_app/screens/settings_screen.dart';
 import 'package:weather_app/services/storage.dart';
+import 'package:weather_app/services/position_gps.dart';
 
 class HomeScreen extends StatefulWidget {
 
@@ -16,6 +17,8 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   List<Place> places = initialPlaces;
   bool useCelsius = true;
+  GpsResult? gpsResult;
+
 
   Future<void> deleteLocalisation(Place localisation) async {
     setState(() {
@@ -35,6 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _loadPlaces();
+    _loadGps();
   }
 
   Future<void> _loadPlaces() async {
@@ -49,6 +53,13 @@ class _HomeScreenState extends State<HomeScreen> {
       // If loadedPlaces is empty, we keep the initialPlaces as default
       // places = loadedPlaces.isEmpty ? initialPlaces : loadedPlaces;
     },);
+  }
+
+  Future<void> _loadGps() async {
+    final GpsResult result = await readGps();
+    setState(() {
+      gpsResult = result;
+    });
   }
 
   @override
