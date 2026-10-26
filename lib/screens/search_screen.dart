@@ -1,0 +1,44 @@
+import 'package:flutter/material.dart';
+import 'package:weather_app/widgets/city_list.dart';
+
+class SearchScreen extends StatefulWidget {
+  const SearchScreen({ super.key });
+
+  @override
+  State<SearchScreen> createState() => _SearchScreenState();
+}
+
+class _SearchScreenState extends State<SearchScreen> {
+  final TextEditingController searchController = TextEditingController();
+  String query = "";
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("Ajouter une ville"),
+      ),
+      body: Column(
+        children: [
+          TextField(
+            controller: searchController,
+            decoration: InputDecoration(
+              labelText: "Nom de la ville",
+              suffixIcon: IconButton(
+                icon: Icon(Icons.search),
+                onPressed:() {
+                  setState(() {
+                    // Update the query state when the search button is pressed
+                    query = searchController.text;
+                  }
+                  );
+                },
+              ),
+            ),
+          ),
+          CityList(query: searchController.text),
+        ],
+      )
+    );
+  }
+}

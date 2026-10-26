@@ -4,7 +4,6 @@ import 'package:weather_app/widgets/weather_list.dart';
 import 'package:weather_app/models/place.dart';
 import 'package:weather_app/screens/settings_screen.dart';
 import 'package:weather_app/services/storage.dart';
-import 'package:weather_app/services/geocoding_api.dart';
 
 class HomeScreen extends StatefulWidget {
 
