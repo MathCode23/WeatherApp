@@ -4,6 +4,7 @@ import 'package:weather_app/widgets/weather_list.dart';
 import 'package:weather_app/models/place.dart';
 import 'package:weather_app/screens/settings_screen.dart';
 import 'package:weather_app/services/storage.dart';
+import 'package:weather_app/services/geocoding_api.dart';
 
 class HomeScreen extends StatefulWidget {
 
@@ -35,6 +36,12 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _loadPlaces();
+    _loadCities();
+  }
+
+  Future<void> _loadCities() async {
+    final cities = await searchCities("Saint-Etienne");
+    print(cities.length);
   }
 
   Future<void> _loadPlaces() async {

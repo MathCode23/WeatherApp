@@ -6,7 +6,7 @@ Future<List<Place>> searchCities(String name) async {
   // Exemple URL : https://geocoding-api.open-meteo.com/v1/search?name=Saint-Etienne&count=10&
   final uri = Uri.https("geocoding-api.open-meteo.com", "/v1/search", {
     'name': name,
-    'count': 10,
+    'count': '10',
   });
   final response = await http.get(uri);
 
