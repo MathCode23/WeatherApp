@@ -46,7 +46,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
             MaterialPageRoute(builder: ((context) => SearchScreen())
           ));
           if (selectedCity != null) {
-            addLocalisation(selectedCity);
+            if (widget.localisations.any((place) => place.name == selectedCity.name)) {
+              // Show a snackbar if the city is already in the list
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text("${selectedCity.name} est déjà dans la liste."))
+              );
+            } 
+            else {
+              addLocalisation(selectedCity);
+            }
           }
         },
         child: Icon(Icons.add),
