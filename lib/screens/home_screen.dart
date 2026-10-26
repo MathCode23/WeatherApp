@@ -41,7 +41,13 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _loadCities() async {
     final cities = await searchCities("Saint-Etienne");
-    print(cities.length);
+    for (final city in cities) {
+      print(
+        '${city.name} '
+        '${city.latitude} '
+        '${city.longitude}',
+      );
+    }
   }
 
   Future<void> _loadPlaces() async {
