@@ -4,6 +4,10 @@
     // Required to allow the app to access the weather API and fetch weather data from the internet.
     // Else, the weathercard can't display the weather data and will show an error message.
 
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    // Required to allow the app to access the device's location.
+
     <application
         android:label="weather_app"
         android:name="${applicationName}"
