@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:weather_app/models/place.dart';
 import 'package:weather_app/widgets/localisation_list.dart';
+import 'package:weather_app/screens/search_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   final List<Place> localisations;
@@ -39,63 +40,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
       body: LocalisationList(localisations: widget.localisations, deleteLocalisation: deleteLocalisation),
       floatingActionButton: FloatingActionButton(
-        onPressed:() {
-          // Open a dialog, to add a new localisation
-          showDialog(
-            context: context,
-            builder: (context) {
-              return AlertDialog(
-                title: Text("Ajouter une ville"),
-                content: SingleChildScrollView(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      TextField(
-                        controller: nameController,
-                        decoration: InputDecoration(
-                          labelText: "Nom de la ville",
-                        ),
-                      ),
-                      TextField(
-                        controller: latitudeController,
-                        decoration: InputDecoration(
-                          labelText: "Latitude",
-                        ),
-                      ),
-                      TextField(
-                        controller: longitudeController,
-                        decoration: InputDecoration(
-                          labelText: "Longitude",
-                        )
-                      ),
-                    ],
-                  )
-                ),
-                actions: [
-                  TextButton(
-                    onPressed:() {
-                      Navigator.pop(context);
-                    },
-                    child: Text("Annuler"),
-                  ),
-                  TextButton(
-                    onPressed: () {
-                      // Add the new localisation to the list
-                      final String name = nameController.text;
-                      final double? latitude = double.tryParse(latitudeController.text);
-                      final double? longitude = double.tryParse(longitudeController.text);
-                      if (name.isNotEmpty && latitude != null && longitude != null) {
-                        final Place newLocalisation = Place(name: name, latitude: latitude, longitude: longitude);
-                        addLocalisation(newLocalisation);
-                      }
-                      Navigator.pop(context);
-                    },
-                    child: Text("Ajouter"),
-                  ),
-                ],
-              );
-            }
-          );
+        onPressed:() async {
+          final selectedCity = await Navigator.push<Place>(
+            context,
+            MaterialPageRoute(builder: ((context) => SearchScreen())
+          ));
+          if (selectedCity != null) {
+            addLocalisation(selectedCity);
+          }
         },
         child: Icon(Icons.add),
       )
