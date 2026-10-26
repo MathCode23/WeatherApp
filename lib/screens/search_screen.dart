@@ -18,27 +18,32 @@ class _SearchScreenState extends State<SearchScreen> {
       appBar: AppBar(
         title: Text("Ajouter une ville"),
       ),
-      body: Column(
-        children: [
-          TextField(
-            controller: searchController,
-            decoration: InputDecoration(
-              labelText: "Nom de la ville",
-              suffixIcon: IconButton(
-                icon: Icon(Icons.search),
-                onPressed:() {
-                  setState(() {
-                    // Update the query state when the search button is pressed
-                    query = searchController.text;
-                  }
-                  );
-                },
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          children: [
+            TextField(
+              controller: searchController,
+              decoration: InputDecoration(
+                labelText: "Nom de la ville",
+                suffixIcon: IconButton(
+                  icon: Icon(Icons.search),
+                  onPressed:() {
+                    setState(() {
+                      // Update the query state when the search button is pressed
+                      query = searchController.text;
+                    }
+                    );
+                  },
+                ),
               ),
             ),
-          ),
-          CityList(query: searchController.text),
-        ],
-      )
+            Expanded(
+              child: CityList(key: ValueKey(query), query: query),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

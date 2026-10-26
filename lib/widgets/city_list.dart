@@ -4,7 +4,7 @@ import 'package:weather_app/services/geocoding_api.dart';
 
 class CityList extends StatefulWidget {
   final String query;
-  
+
   const CityList({ super.key, required this.query });
 
   @override
@@ -17,7 +17,7 @@ class _CityListState extends State<CityList> {
   @override
   void initState() {
     super.initState();
-    _citiesFuture = searchCities(widget.query);
+    _citiesFuture = widget.query.isNotEmpty ? searchCities(widget.query) : Future.value(<Place>[]);
   }
 
   @override
