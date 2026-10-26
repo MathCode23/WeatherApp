@@ -24,6 +24,13 @@ class _SearchScreenState extends State<SearchScreen> {
           children: [
             TextField(
               controller: searchController,
+              textInputAction: TextInputAction.search,
+              onSubmitted:(value) {
+                setState(() {
+                  // Update the query state when the user submits the search
+                  query = value;
+                });
+              },
               decoration: InputDecoration(
                 labelText: "Nom de la ville",
                 suffixIcon: IconButton(
