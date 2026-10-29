@@ -35,37 +35,39 @@ String describeWeather(int code) {
   };
 }
 
-IconData getWeatherIcon(int code) {
+const double size = 50.0;
+
+Icon getWeatherIcon(int code) {
   return switch (code) {
-    0 => Icons.wb_sunny,              // Ciel dégagé
-    1 => Icons.wb_sunny_outlined,     // Plutôt dégagé
-    2 => Icons.cloud_queue,           // Partiellement nuageux
-    3 => Icons.cloud,                 // Couvert
-    45 => Icons.foggy,                // Brouillard
-    48 => Icons.ac_unit,              // Brouillard givrant
-    51 => Icons.grain,                // Bruine faible
-    53 => Icons.grain,                // Bruine modérée
-    55 => Icons.grain,                // Bruine dense
-    56 => Icons.grain,                // Bruine verglaçante faible
-    57 => Icons.grain,                // Bruine verglaçante dense
-    61 => Icons.water_drop,           // Pluie faible
-    63 => Icons.water_drop,           // Pluie modérée
-    65 => Icons.water_drop,           // Pluie forte
-    66 => Icons.ac_unit,              // Pluie verglaçante faible
-    67 => Icons.ac_unit,              // Pluie verglaçante forte
-    71 => Icons.ac_unit,              // Neige faible
-    73 => Icons.ac_unit,              // Neige modérée
-    75 => Icons.ac_unit,              // Neige forte
-    77 => Icons.ac_unit,              // Grains de neige
-    80 => Icons.umbrella,             // Averses faibles
-    81 => Icons.umbrella,             // Averses modérées
-    82 => Icons.umbrella,             // Averses violentes
-    85 => Icons.snowing,              // Averses de neiges faibles
-    86 => Icons.snowing,              // Averses de neiges fortes
-    95 => Icons.thunderstorm,         // Orage
-    96 => Icons.bolt,                 // Orage avec grêle faible
-    97 => Icons.thunderstorm,         // Orage fort
-    99 => Icons.bolt,                 // Orage avec grêle forte
-    _ => Icons.help_outline,          // Inconnu
+    0 => const Icon(Icons.wb_sunny, color: Colors.amber, size: size),              // Ciel dégagé
+    1 => const Icon(Icons.wb_sunny_outlined, color: Colors.amber, size: size),     // Plutôt dégagé
+    2 => const Icon(Icons.cloud_queue, color: Colors.blueGrey, size: size),        // Partiellement nuageux
+    3 => const Icon(Icons.cloud, color: Colors.blueGrey, size: size),              // Couvert
+    45 => const Icon(Icons.foggy, color: Colors.blueGrey, size: size),             // Brouillard
+    48 => const Icon(Icons.ac_unit, color: Colors.lightBlueAccent, size: size),    // Brouillard givrant
+    51 => const Icon(Icons.grain, color: Colors.blue, size: size),                 // Bruine faible
+    53 => const Icon(Icons.grain, color: Colors.blue, size: size),                 // Bruine modérée
+    55 => const Icon(Icons.grain, color: Colors.blue, size: size),                 // Bruine dense
+    56 => const Icon(Icons.grain, color: Colors.blue, size: size),                 // Bruine verglaçante faible
+    57 => const Icon(Icons.grain, color: Colors.blue, size: size),                 // Bruine verglaçante dense
+    61 => const Icon(Icons.water_drop, color: Colors.blue, size: size),            // Pluie faible
+    63 => const Icon(Icons.water_drop, color: Colors.blue, size: size),            // Pluie modérée
+    65 => const Icon(Icons.water_drop, color: Colors.blue, size: size),            // Pluie forte
+    66 => const Icon(Icons.ac_unit, color: Colors.lightBlueAccent, size: size),    // Pluie verglaçante faible
+    67 => const Icon(Icons.ac_unit, color: Colors.lightBlueAccent, size: size),    // Pluie verglaçante forte
+    71 => const Icon(Icons.ac_unit, color: Colors.lightBlueAccent, size: size),    // Neige faible
+    73 => const Icon(Icons.ac_unit, color: Colors.lightBlueAccent, size: size),    // Neige modérée
+    75 => const Icon(Icons.ac_unit, color: Colors.lightBlueAccent, size: size),    // Neige forte
+    77 => const Icon(Icons.ac_unit, color: Colors.lightBlueAccent, size: size),    // Grains de neige
+    80 => const Icon(Icons.umbrella, color: Colors.blue, size: size),              // Averses faibles
+    81 => const Icon(Icons.umbrella, color: Colors.blue, size: size),              // Averses modérées
+    82 => const Icon(Icons.umbrella, color: Colors.blue, size: size),              // Averses violentes
+    85 => const Icon(Icons.snowing, color: Colors.lightBlueAccent, size: size),    // Averses de neiges faibles
+    86 => const Icon(Icons.snowing, color: Colors.lightBlueAccent, size: size),    // Averses de neiges fortes
+    95 => const Icon(Icons.thunderstorm, color: Colors.deepPurple, size: size),    // Orage
+    96 => const Icon(Icons.bolt, color: Colors.amber, size: size),                 // Orage avec grêle faible
+    97 => const Icon(Icons.thunderstorm, color: Colors.deepPurple, size: size),    // Orage fort
+    99 => const Icon(Icons.bolt, color: Colors.amber, size: size),                 // Orage avec grêle forte
+    _ => const Icon(Icons.help_outline, color: Colors.grey, size: size),           // Inconnu
   };
 }
