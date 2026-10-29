@@ -1,3 +1,5 @@
+// A class representing a GPS position. It is used to store the user’s position.
+// This is a simple data class, easier and less complex than the geolocator package position class.
 class PositionGPS {
   final double latitude;
   final double longitude;

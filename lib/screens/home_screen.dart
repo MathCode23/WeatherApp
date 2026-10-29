@@ -7,6 +7,9 @@ import 'package:weather_app/services/storage_places.dart';
 import 'package:weather_app/services/position_gps.dart';
 import 'package:weather_app/widgets/position_card.dart';
 
+// The HomeScreen widget is the main screen of the weather app. 
+// It displays the user's current GPS position and a list of saved locations with their weather information. 
+// Users can add or delete locations, and toggle between Celsius and Fahrenheit for temperature display.
 class HomeScreen extends StatefulWidget {
 
   const HomeScreen({ super.key });
@@ -20,7 +23,7 @@ class _HomeScreenState extends State<HomeScreen> {
   bool useCelsius = true;
   GpsResult? gpsResult;
 
-
+  // Function to delete a location from the list and save the updated list.
   Future<void> deleteLocalisation(Place localisation) async {
     setState(() {
       places.remove(localisation);
@@ -28,6 +31,7 @@ class _HomeScreenState extends State<HomeScreen> {
     await savePlaces(places);
   }
 
+  // Function to add a new location to the list and save it.
   Future<void> addLocalisation(Place localisation) async {
     setState(() {
       places.add(localisation);

@@ -1,6 +1,7 @@
 import '../models/forecast.dart';
 import '../models/place.dart';
 
+// A class that combines a Place and its corresponding Forecast for demonstration data.
 class PlaceForecast {
   final Place place;
   final Forecast forecast;
@@ -8,6 +9,7 @@ class PlaceForecast {
   const PlaceForecast(this.place, this.forecast);
 }
 
+// A list of PlaceForecast objects representing false data.
 final demoData = [
   PlaceForecast(
     const Place(name: 'Saint-Etienne', latitude: 45.43, longitude: 4.39),
@@ -115,6 +117,7 @@ final demoData = [
   ),
 ];
 
+// A function that generates a fake Forecast object.
 Forecast fakeForecast() {
   return Forecast(
     currentTemperature: 18.5,
@@ -135,6 +138,7 @@ Forecast fakeForecast() {
   );
 }
 
+// A list of initial places to be used in the app.
 List<Place> initialPlaces = [
   const Place(name: 'Saint-Etienne', latitude: 45.43, longitude: 4.39),
   const Place(name: 'Paris', latitude: 48.86, longitude: 2.35),

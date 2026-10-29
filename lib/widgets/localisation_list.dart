@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:weather_app/models/place.dart';
 import 'package:weather_app/widgets/localisation_card.dart';
 
+// The LocalisationList widget displays a list of localisations (places) in a column format.
 class LocalisationList extends StatelessWidget {
   final List<Place> localisations;
   final Function(Place) deleteLocalisation;

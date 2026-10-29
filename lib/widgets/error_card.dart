@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+// The ErrorCard widget is a reusable component that displays an error message in a card format.
 class ErrorCard extends StatelessWidget {
   final Icon leading;
   final Text title;

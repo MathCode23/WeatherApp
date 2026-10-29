@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:weather_app/models/place.dart';
 
+// The LocalisationCard widget displays information about a specific location (place) in a card format.
 class LocalisationCard extends StatelessWidget {
   final Place localisation;
   final Function(Place) deleteLocalisation;

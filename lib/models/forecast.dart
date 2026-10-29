@@ -1,3 +1,4 @@
+// A class representing the hourly temperature data.
 class HourlyTemperature {
   final int hour;
   final double temperature;
@@ -8,6 +9,7 @@ class HourlyTemperature {
   });
 }
 
+// A class representing the daily mean temperature data.
 class DailyMean {
   final DateTime date;
   final double temperature;
@@ -18,6 +20,7 @@ class DailyMean {
   });
 }
 
+// A class representing the weather forecast for a specific place.
 class Forecast {
   final double currentTemperature;
   final int weatherCode;
