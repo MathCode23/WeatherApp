@@ -7,10 +7,9 @@ import 'package:weather_app/models/position_gps.dart';
 import 'package:weather_app/widgets/error_card.dart';
 
 class PositionCard extends StatefulWidget {
-  final PositionGPS? position;
   final bool useCelsius;
 
-  const PositionCard({ super.key, required this.position, required this.useCelsius });
+  const PositionCard({ super.key, required this.useCelsius });
 
   @override
   State<PositionCard> createState() => _PositionCardState();
@@ -36,7 +35,11 @@ class _PositionCardState extends State<PositionCard> {
     return FutureBuilder<GpsResult>(
       future: _gpsFuture,
       builder: (context, snapshot) {
-        // 1. The Future failed
+        // 1. The Future is not completed yet (also true during a refresh)
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        // 2. The Future failed
         if (snapshot.hasError) {
           return ErrorCard(
             leading: Icon(Icons.wifi_off, color: Colors.red),
@@ -48,11 +51,11 @@ class _PositionCardState extends State<PositionCard> {
             ),
           );
         }
-        // 2. The Future is not completed yet
+        // 3. The Future is not completed yet
         if (!snapshot.hasData) {
           return Center(child: CircularProgressIndicator());
         }
-        // 3. The Future succeeded : data is no longer null
+        // 4. The Future succeeded : data is no longer null
         final gpsResult = snapshot.data!;
         switch (gpsResult.status) {
           case GpsStatus.ok:
@@ -88,7 +91,7 @@ class _PositionCardState extends State<PositionCard> {
               title: Text('GPS indisponible : permission refusée.'),
               subtitle: Text('Veuillez autoriser l\'accès à la localisation dans les paramètres de votre appareil.'),
               trailing: IconButton(
-                icon: Icon(Icons.maps_ugc),
+                icon: Icon(Icons.refresh),
                 onPressed: _refreshGps,
               ),
             );
@@ -98,11 +101,20 @@ class _PositionCardState extends State<PositionCard> {
               leading: Icon(Icons.gps_off, color: Colors.red),
               title: Text('GPS indisponible : permission refusée définitivement.'),
               subtitle: Text('Veuillez autoriser l\'accès à la localisation dans les paramètres de votre appareil.'),
-              trailing: IconButton(
-                icon: Icon(Icons.settings),
-                onPressed: () async {
-                  await Geolocator.openAppSettings();
-                }
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.settings),
+                    onPressed: () async {
+                      await Geolocator.openAppSettings();
+                    },
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.refresh),
+                    onPressed: _refreshGps,
+                  ),
+                ],
               ),
             );
 

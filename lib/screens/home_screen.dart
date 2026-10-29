@@ -89,7 +89,7 @@ class _HomeScreenState extends State<HomeScreen> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            PositionCard(position: gpsResult?.position, useCelsius: useCelsius),
+            PositionCard(useCelsius: useCelsius),
             WeatherList(places: places, useCelsius: useCelsius),
           ]
         )
