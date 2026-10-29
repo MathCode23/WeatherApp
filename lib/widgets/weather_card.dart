@@ -32,18 +32,25 @@ class _WeatherCardState extends State<WeatherCard> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(widget.place.name),
-              Text("${formatTemperature(widget.forecast.currentTemperature, widget.useCelsius)} · ${describeWeather(widget.forecast.weatherCode)}"),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(widget.place.name, style: TextStyle(fontSize: 20.0, fontWeight: FontWeight.bold)),
+                  getWeatherIcon(widget.forecast.weatherCode),
+                ]
+              ),
+              Text("${formatTemperature(widget.forecast.currentTemperature, widget.useCelsius)} · ${describeWeather(widget.forecast.weatherCode)}", style: TextStyle(fontSize: 16.0)),
+              SizedBox(height: 16.0),
               Row(
                 children: [for (final h in widget.forecast.todayHours) 
-                  Expanded(child: Column(children: [Text("${h.hour}h"), Text(formatTemperature(h.temperature, widget.useCelsius))]))
+                  Expanded(child: Column(children: [Text("${h.hour}h", style: TextStyle(fontSize: 16.0)), Text(formatTemperature(h.temperature, widget.useCelsius), style: TextStyle(fontSize: 16.0))]))
                 ]
               ),
               if (showNextDays) ...[
                 Divider(),
                 Row(
                   children: [for (final d in widget.forecast.nextDays) 
-                    Expanded(child: Column(children: [Text(widget.dateFormat.format(d.date)), Text(formatTemperature(d.temperature, widget.useCelsius))]))
+                    Expanded(child: Column(children: [Text(widget.dateFormat.format(d.date), style: TextStyle(fontSize: 12.0)), Text(formatTemperature(d.temperature, widget.useCelsius), style: TextStyle(fontSize: 12.0))]))
                   ]
                 ),
               ]
