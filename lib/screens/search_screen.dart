@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:weather_app/widgets/city_list.dart';
 
+// The SearchScreen widget allows users to search for a city by name and add it to their list of saved locations.
 class SearchScreen extends StatefulWidget {
   const SearchScreen({ super.key });
 
@@ -25,7 +26,7 @@ class _SearchScreenState extends State<SearchScreen> {
             TextField(
               controller: searchController,
               textInputAction: TextInputAction.search,
-              onSubmitted:(value) {
+              onSubmitted: (value) {
                 setState(() {
                   // Update the query state when the user submits the search
                   query = value;

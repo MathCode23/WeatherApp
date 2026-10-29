@@ -3,6 +3,8 @@ import 'package:weather_app/models/place.dart';
 import 'package:weather_app/widgets/localisation_list.dart';
 import 'package:weather_app/screens/search_screen.dart';
 
+// The SettingsScreen widget allows users to manage their saved locations.
+// Users can view the list of saved locations, delete existing ones, and add new locations.
 class SettingsScreen extends StatefulWidget {
   final List<Place> localisations;
   final Function(Place) deleteLocalisation;
