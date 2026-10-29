@@ -33,7 +33,7 @@ class _PositionCardState extends State<PositionCard> {
   Widget build(BuildContext context) {
     return FutureBuilder<GpsResult>(
       future: _gpsFuture,
-      builder:(context, snapshot) {
+      builder: (context, snapshot) {
         // 1. The Future failed
         if (snapshot.hasError) {
           return Card(
