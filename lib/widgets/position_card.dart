@@ -69,7 +69,7 @@ class _PositionCardState extends State<PositionCard> {
                 padding: EdgeInsets.all(16.0),
                 child: ListTile(
                   leading: Icon(Icons.gps_off, color: Colors.red),
-                  title: Text('Le service de localisation est désactivé.'),
+                  title: Text('GPS désactivé : aucune position enregistrée.'),
                   subtitle: Text('Veuillez activer le service de localisation dans les paramètres de votre appareil.'),
                   trailing: IconButton(
                     icon: Icon(Icons.settings),
@@ -86,7 +86,7 @@ class _PositionCardState extends State<PositionCard> {
                 padding: EdgeInsets.all(16.0),
                 child: ListTile(
                   leading: Icon(Icons.gps_off, color: Colors.red),
-                  title: Text('Permission refusée.'),
+                  title: Text('GPS indisponible : permission refusée.'),
                   subtitle: Text('Veuillez autoriser l\'accès à la localisation dans les paramètres de votre appareil.'),
                   trailing: IconButton(
                     icon: Icon(Icons.maps_ugc),
@@ -101,7 +101,7 @@ class _PositionCardState extends State<PositionCard> {
                 padding: EdgeInsets.all(16.0),
                 child: ListTile(
                   leading: Icon(Icons.gps_off, color: Colors.red),
-                  title: Text('Permission refusée définitivement.'),
+                  title: Text('GPS indisponible : permission refusée définitivement.'),
                   subtitle: Text('Veuillez autoriser l\'accès à la localisation dans les paramètres de votre appareil.'),
                   trailing: IconButton(
                     icon: Icon(Icons.settings),
@@ -118,7 +118,7 @@ class _PositionCardState extends State<PositionCard> {
                 padding: EdgeInsets.all(16.0),
                 child: ListTile(
                   leading: Icon(Icons.error, color: Colors.red),
-                  title: Text('Erreur inconnue.'),
+                  title: Text('GPS indisponible : erreur inconnue.'),
                   subtitle: Text('Une erreur est survenue lors de la récupération de votre position GPS.'),
                   trailing: IconButton(
                     icon: Icon(Icons.refresh),
@@ -129,7 +129,11 @@ class _PositionCardState extends State<PositionCard> {
             );
           case GpsStatus.cached:
             final PositionGPS cachedPosition = gpsResult.position!;
-            final Place cachedPlace = Place(name: 'Dernière position connue', latitude: cachedPosition.latitude, longitude: cachedPosition.longitude);
+            final date = cachedPosition.date;
+            final hour = date.hour.toString().padLeft(2, '0');
+            final minute = date.minute.toString().padLeft(2, '0');
+            final time = '${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year} à $hour:$minute';
+            final Place cachedPlace = Place(name: 'Dernière position connue le $time (GPS indisponible)', latitude: cachedPosition.latitude, longitude: cachedPosition.longitude);
             return ForecastCard(place: cachedPlace, useCelsius: widget.useCelsius);
         }
       },
