@@ -1,6 +1,6 @@
 import 'package:geolocator/geolocator.dart';
 
-enum GpsStatus { ok, serviceDisabled, denied, deniedForever }
+enum GpsStatus { ok, serviceDisabled, denied, deniedForever, error }
 
 class GpsResult {
   final GpsStatus status;
@@ -29,11 +29,15 @@ Future<GpsResult> readGps() async {
     }
   }
 
-  final position = await Geolocator.getCurrentPosition(
-    locationSettings: const LocationSettings(
-      accuracy: LocationAccuracy.medium,
-      timeLimit: Duration(seconds: 10),
-    ),
-  );
-  return GpsResult(GpsStatus.ok, position);
+  try {
+    final position = await Geolocator.getCurrentPosition(
+      locationSettings: const LocationSettings(
+        accuracy: LocationAccuracy.medium,
+        timeLimit: Duration(seconds: 10),
+      ),
+    );
+    return GpsResult(GpsStatus.ok, position);
+  } catch (e) {
+    return GpsResult(GpsStatus.error);
+  }
 }

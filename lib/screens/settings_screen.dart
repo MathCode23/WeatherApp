@@ -41,14 +41,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
       body: LocalisationList(localisations: widget.localisations, deleteLocalisation: deleteLocalisation),
       floatingActionButton: FloatingActionButton(
         onPressed:() async {
-          final selectedCity = await Navigator.push<Place>(
+          final messenger = ScaffoldMessenger.of(context);
+
+          final Place? selectedCity = await Navigator.push<Place>(
             context,
             MaterialPageRoute(builder: ((context) => SearchScreen())
           ));
+
           if (selectedCity != null) {
             if (widget.localisations.any((place) => place.name == selectedCity.name)) {
               // Show a snackbar if the city is already in the list
-              ScaffoldMessenger.of(context).showSnackBar(
+              messenger.showSnackBar(
                 SnackBar(content: Text("${selectedCity.name} est déjà dans la liste."))
               );
             } 
