@@ -3,9 +3,10 @@ import 'package:geolocator/geolocator.dart';
 import 'package:weather_app/services/position_gps.dart';
 import 'package:weather_app/models/place.dart';
 import 'package:weather_app/widgets/forecast_card.dart';
+import 'package:weather_app/models/position_gps.dart';
 
 class PositionCard extends StatefulWidget {
-  final Position? position;
+  final PositionGPS? position;
   final bool useCelsius;
 
   const PositionCard({ super.key, required this.position, required this.useCelsius });
@@ -59,7 +60,7 @@ class _PositionCardState extends State<PositionCard> {
         final gpsResult = snapshot.data!;
         switch (gpsResult.status) {
           case GpsStatus.ok:
-            final Position currentPosition = gpsResult.position!;
+            final PositionGPS currentPosition = gpsResult.position!;
             final Place currentPlace = Place(name: 'Ma position', latitude: currentPosition.latitude, longitude: currentPosition.longitude);
             return ForecastCard(place: currentPlace, useCelsius: widget.useCelsius);
           case GpsStatus.serviceDisabled:
@@ -126,6 +127,10 @@ class _PositionCardState extends State<PositionCard> {
                 ),
               ),
             );
+          case GpsStatus.cached:
+            final PositionGPS cachedPosition = gpsResult.position!;
+            final Place cachedPlace = Place(name: 'Dernière position connue', latitude: cachedPosition.latitude, longitude: cachedPosition.longitude);
+            return ForecastCard(place: cachedPlace, useCelsius: widget.useCelsius);
         }
       },
     );
