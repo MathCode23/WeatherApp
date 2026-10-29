@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:weather_app/models/place.dart';
 import 'package:weather_app/services/geocoding_api.dart';
+import 'package:weather_app/widgets/error_card.dart';
 
 class CityList extends StatefulWidget {
   final String query;
@@ -20,6 +21,12 @@ class _CityListState extends State<CityList> {
     _citiesFuture = widget.query.isNotEmpty ? searchCities(widget.query) : Future.value(<Place>[]);
   }
 
+  void _refreshCities() {
+    setState(() {
+      _citiesFuture = searchCities(widget.query);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<List<Place>>(
@@ -27,14 +34,13 @@ class _CityListState extends State<CityList> {
       builder: (context, snapshot) {
         // 1. The Future failed
         if (snapshot.hasError) {
-          return Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: ListTile(
-                leading: Icon(Icons.wifi_off, color: Colors.red),
-                title: Text('Impossible de récupérer les données pour votre recherche de ville : ${widget.query}.'),
-                subtitle: Text('Vérifiez votre connexion internet et réessayez.'),
-              ),
+          return ErrorCard(
+            leading: Icon(Icons.wifi_off, color: Colors.red),
+            title: Text('Impossible de récupérer les données pour votre recherche de ville : ${widget.query}.'),
+            subtitle: Text('Vérifiez votre connexion internet et réessayez.'),
+            trailing: IconButton(
+              icon: Icon(Icons.refresh),
+              onPressed: _refreshCities,
             ),
           );
         }
