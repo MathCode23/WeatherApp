@@ -86,12 +86,14 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ]
         ),
-      body: Column(
-        children: [
-          PositionCard(position: gpsResult?.position, useCelsius: useCelsius),
-          WeatherList(places: places, useCelsius: useCelsius),
-        ]
-      )
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            PositionCard(position: gpsResult?.position, useCelsius: useCelsius),
+            WeatherList(places: places, useCelsius: useCelsius),
+          ]
+        )
+      ),
     );
   }
 }

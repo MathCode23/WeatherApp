@@ -15,12 +15,18 @@ class PositionCard extends StatefulWidget {
 }
 
 class _PositionCardState extends State<PositionCard> {
-  late final Future<GpsResult> _gpsFuture;
+  late Future<GpsResult> _gpsFuture;
 
   @override
   void initState() {
     super.initState();
     _gpsFuture = readGps();
+  }
+
+  void _refreshGps() {
+    setState(() {
+      _gpsFuture = readGps();
+    });
   }
 
   @override
@@ -36,7 +42,11 @@ class _PositionCardState extends State<PositionCard> {
               child: ListTile(
                 leading: Icon(Icons.wifi_off, color: Colors.red),
                 title: Text('Impossible de récupérer votre position GPS.'),
-                subtitle: Text('Vérifiez votre connexion internet et réessayez.'),
+                subtitle: Text('Une erreur est survenue lors de la lecture de votre position.'),
+                trailing: IconButton(
+                  icon: Icon(Icons.refresh),
+                  onPressed: _refreshGps,
+                ),
               ),
             ),
           );
@@ -60,6 +70,12 @@ class _PositionCardState extends State<PositionCard> {
                   leading: Icon(Icons.gps_off, color: Colors.red),
                   title: Text('Le service de localisation est désactivé.'),
                   subtitle: Text('Veuillez activer le service de localisation dans les paramètres de votre appareil.'),
+                  trailing: IconButton(
+                    icon: Icon(Icons.settings),
+                    onPressed: () async {
+                      await Geolocator.openLocationSettings();
+                    }
+                  ),
                 ),
               ),
             );
@@ -71,6 +87,10 @@ class _PositionCardState extends State<PositionCard> {
                   leading: Icon(Icons.gps_off, color: Colors.red),
                   title: Text('Permission refusée.'),
                   subtitle: Text('Veuillez autoriser l\'accès à la localisation dans les paramètres de votre appareil.'),
+                  trailing: IconButton(
+                    icon: Icon(Icons.maps_ugc),
+                    onPressed: _refreshGps,
+                  ),
                 ),
               ),
             );
@@ -82,6 +102,27 @@ class _PositionCardState extends State<PositionCard> {
                   leading: Icon(Icons.gps_off, color: Colors.red),
                   title: Text('Permission refusée définitivement.'),
                   subtitle: Text('Veuillez autoriser l\'accès à la localisation dans les paramètres de votre appareil.'),
+                  trailing: IconButton(
+                    icon: Icon(Icons.settings),
+                    onPressed: () async {
+                      await Geolocator.openAppSettings();
+                    }
+                  ),
+                ),
+              ),
+            );
+          case GpsStatus.error:
+            return Card(
+              child: Padding(
+                padding: EdgeInsets.all(16.0),
+                child: ListTile(
+                  leading: Icon(Icons.error, color: Colors.red),
+                  title: Text('Erreur inconnue.'),
+                  subtitle: Text('Une erreur est survenue lors de la récupération de votre position GPS.'),
+                  trailing: IconButton(
+                    icon: Icon(Icons.refresh),
+                    onPressed: _refreshGps,
+                  ),
                 ),
               ),
             );

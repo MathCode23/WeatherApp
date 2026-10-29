@@ -16,7 +16,7 @@ class WeatherList extends StatelessWidget {
           places.length,
           (i) => ForecastCard(key: ValueKey('${places[i].latitude}*${places[i].longitude}'), place: places[i], useCelsius: useCelsius),
         ),
-    )
+      )
     );
   }
 }
