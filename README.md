@@ -1,156 +1,152 @@
 # Weather App
 
-Application météo développée avec Flutter. Elle peut être exécutée sur **Windows (application de bureau)** et sur un **émulateur Android**.
+Weather application developed with Flutter. It can be run on **Windows (desktop application)** and on an **Android emulator**.
 
-## Prérequis
+## Prerequisites
 
-Ce guide suppose que les éléments suivants sont déjà installés et configurés :
+This guide assumes that the following are already installed and configured:
 
-- [VS Code](https://code.visualstudio.com/) avec les extensions **Flutter** et **Dart**
-- Le SDK **Flutter** (et Dart, inclus avec Flutter), ajouté au `PATH`
-- **Android Studio** avec le SDK Android et un émulateur (AVD) créé (pour la cible Android)
-- Le **mode développeur** de Windows activé (nécessaire pour certains plugins)
+- [VS Code](https://code.visualstudio.com/) with the **Flutter** and **Dart** extensions
+- The **Flutter** SDK (and Dart, included with Flutter), added to the `PATH`
+- **Android Studio** with the Android SDK and an emulator (AVD) created (for the Android target)
+- Windows **developer mode** enabled (required for some plugins)
 
-Pour vérifier que tout est en ordre :
-
-```powershell
-flutter doctor
-```
-
-Le résultat doit afficher `No issues found!`.
-
-## 1. Récupérer le projet
+## 1. Get the project
 
 ```powershell
 git clone https://devops.telecomste.fr/jullien.mathieu/weather_app.git
 cd weather_app
 ```
 
-Puis ouvrez le dossier dans VS Code.
+Then open the folder in VS Code.
 
-## 2. Installer les dépendances
+## 2. Install the dependencies
 
-VS Code lance automatiquement `flutter pub get` à l'ouverture du projet. Sinon, exécutez-le dans le terminal :
+VS Code automatically runs `flutter pub get` when the project is opened. Otherwise, run it in the terminal:
 
 ```powershell
 flutter pub get
 ```
 
-## 3. Lancer l'application
+## 3. Run the application
 
-### Depuis VS Code
+### From VS Code
 
-1. Cliquez sur le **sélecteur d'appareil** en bas à droite de la fenêtre (ou `Ctrl + Maj + P` puis `Flutter: Select Device`).
-2. Choisissez la cible :
-   - **Windows (desktop)** pour l'application de bureau ;
-   - votre **émulateur Android** (démarrez-le d'abord avec `Flutter: Launch Emulator` si besoin).
-3. Appuyez sur `F5` (ou **Run > Start Debugging**). Pour lancer sans débogage : `Ctrl + F5`.
+1. Click the **device selector** at the bottom right of the window (or `Ctrl + Shift + P` then `Flutter: Select Device`).
+2. Choose the target:
+   - **Windows (desktop)** for the desktop application;
+   - your **Android emulator**.
+3. Press `F5` (or **Run > Start Debugging**). To run without debugging: `Ctrl + F5`.
 
-> Le premier build est long (plusieurs minutes).
+> The first build is long (several minutes).
 
-### Depuis le terminal
+### From the terminal
 
-Listez les appareils disponibles :
+List the available devices:
 
 ```powershell
 flutter devices
 ```
 
-Lancez ensuite l'application sur la cible souhaitée :
+Then run the application on the desired target:
 
 ```powershell
-flutter run -d windows           # Application de bureau Windows
-flutter run -d emulator-5554     # Émulateur Android (remplacez par l'ID affiché)
+flutter run -d windows           # Windows desktop application
+flutter run -d emulator-5554     # Android emulator (replace with the displayed ID)
 ```
 
-Pour lancer les deux en parallèle, utilisez deux terminaux distincts.
+## 4. Build and install the application in release mode (Android)
 
-## 4. Générer et installer l'application en release (Android)
- 
-La version release est optimisée : elle est plus rapide et plus légère que la version debug, et elle fonctionne sans PC connecté.
- 
-### Générer l'APK
- 
-À la racine du projet :
- 
+### Build the APK
+
+At the root of the project:
+
 ```powershell
 flutter build apk --release
 ```
- 
-Le fichier généré se trouve ici :
- 
+
+The generated file is located here:
+
 ```
 build\app\outputs\flutter-apk\app-release.apk
 ```
- 
-### Installer sur un appareil
- 
-1. Branchez le téléphone (débogage USB activé) ou démarrez l'émulateur.
-2. Vérifiez que l'appareil est détecté :
+
+### Install on a device
+
+1. Connect the phone (USB debugging enabled) or start the emulator.
+2. Check that the device is detected:
 ```powershell
 flutter devices
 ```
- 
-3. Installez l'application :
+
+3. Install the application:
 ```powershell
 flutter install
 ```
- 
-Si plusieurs appareils sont connectés, précisez la cible :
- 
-```powershell
-flutter install --release -d <identifiant_de_l_appareil>
-```
- 
-L'application apparaît ensuite dans la liste des applications du téléphone et se lance comme n'importe quelle autre.
 
-## Architecture du projet
- 
-### Vue d'ensemble
- 
+If several devices are connected, specify the target:
+
+```powershell
+flutter install --release -d <device_id>
+```
+
+The application then appears in the phone's application list and launches like any other application.
+
+## Project architecture
+
+### Overview
+
 ```
 weather_app/
-├── lib/            # Code source Dart (point d'entrée : main.dart)
-├── android/        # Projet Android natif
-├── windows/        # Projet Windows natif
+├── lib/            # Dart source code (entry point: main.dart)
+├── android/        # Native Android project
+├── windows/        # Native Windows project
 ├── test/           # Tests
-└── pubspec.yaml    # Dépendances et configuration
+└── pubspec.yaml    # Dependencies and configuration
 ```
- 
-### Dossier `lib/`
- 
-Le code est organisé par responsabilité : données, modèles, écrans, services et widgets réutilisables.
- 
+
+### `lib/` folder
+
+The code is organized by responsibility: data, models, screens, services and reusable widgets.
+
 ```
 lib/
 ├── data/
-│   └── demo_data.dart            # Données de démonstration
+│   └── demo_data.dart            # Demo data
 ├── models/
-│   ├── forecast.dart             # Modèle d'une prévision météo
-│   └── place.dart                # Modèle d'une localisation (nom, latitude, longitude)
+│   ├── forecast.dart             # Weather forecast model
+│   ├── place.dart                # Location model (name, latitude, longitude)
+│   └── position_gps.dart         # GPS position model (coordinates and date)
 ├── screens/
-│   ├── home_screen.dart          # Écran principal : météo des localisations
-│   └── settings_screen.dart      # Écran de gestion des localisations (ajout, suppression)
+│   ├── home_screen.dart          # Main screen: weather cards for the locations
+│   ├── search_screen.dart        # Screen for searching a city to add
+│   └── settings_screen.dart      # Location management screen (add, delete)
 ├── services/
-│   ├── storage.dart              # Sauvegarde et lecture locale des localisations
-│   └── weather_api.dart          # Appels à l'API météo
+│   ├── geocoding_api.dart        # City search (geocoding API)
+│   ├── position_gps.dart         # GPS position reading and permission handling
+│   ├── storage_places.dart       # Local saving and reading of the locations
+│   ├── storage_position.dart     # Local saving and reading of the last GPS position
+│   └── weather_api.dart          # Weather API calls
 ├── widgets/
-│   ├── forecast_card.dart        # Carte affichant une prévision
-│   ├── localisation_card.dart    # Carte affichant une localisation
-│   ├── localisation_list.dart    # Liste des localisations
-│   ├── weather_card.dart         # Carte affichant la météo d'une localisation
-│   └── weather_list.dart         # Liste des cartes météo
-├── format_temperature.dart       # Fonction utilitaire de formatage des températures
-├── main.dart                     # Point d'entrée de l'application
-└── weather_codes.dart            # Correspondance entre codes météo, libellés et icônes
+│   ├── city_list.dart            # List of the cities found by the search
+│   ├── error_card.dart           # Reusable error card
+│   ├── forecast_card.dart        # Card that loads and displays the forecast of a place
+│   ├── localisation_card.dart    # Card displaying a location
+│   ├── localisation_list.dart    # List of the locations
+│   ├── position_card.dart        # "My position" card (GPS, errors, last position)
+│   ├── weather_card.dart         # Card displaying the weather of a location
+│   └── weather_list.dart         # List of the weather cards
+├── format_temperature.dart       # Utility function for formatting temperatures
+├── main.dart                     # Application entry point
+└── weather_codes.dart            # Mapping between weather codes, labels and icons
 ```
- 
-| Dossier / fichier | Rôle |
-| ----------------- | ---- |
-| `main.dart` | Lance l'application et configure le thème et l'écran de départ |
-| `models/` | Classes qui représentent les données manipulées (`Place`, `Forecast`) |
-| `screens/` | Écrans complets de l'application, qui assemblent les widgets |
-| `widgets/` | Composants d'interface réutilisables, sans logique métier |
-| `services/` | Accès aux sources de données externes : réseau (`weather_api.dart`) et stockage local (`storage.dart`) |
-| `data/` | Données statiques de démonstration |
-| `format_temperature.dart`, `weather_codes.dart` | Utilitaires partagés |
+
+| Folder / file | Role |
+| ------------- | ---- |
+| `main.dart` | Starts the application and configures the theme and the starting screen |
+| `models/` | Classes that represent the manipulated data (`Place`, `Forecast`, `PositionGPS`) |
+| `screens/` | Full application screens, which assemble the widgets |
+| `widgets/` | Reusable interface components, without business logic |
+| `services/` | Access to external data sources: network (`weather_api.dart`, `geocoding_api.dart`), GPS sensor (`position_gps.dart`) and local storage (`storage_places.dart`, `storage_position.dart`) |
+| `data/` | Static demo data |
+| `format_temperature.dart`, `weather_codes.dart` | Shared utilities |
