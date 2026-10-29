@@ -11,40 +11,32 @@ class GpsResult {
   const GpsResult(this.status, [this.position]);
 }
 
+Future<GpsResult> searchLastPosition(GpsStatus status) async {
+  final PositionGPS? savedPosition = await loadPosition();
+  if (savedPosition != null) {
+    return GpsResult(GpsStatus.cached, savedPosition);
+  }
+  return GpsResult(status);
+}
+
 Future<GpsResult> readGps() async {
   if (!await Geolocator.isLocationServiceEnabled()) {
-    final PositionGPS? savedPosition = await loadPosition();
-    if (savedPosition != null) {
-      return GpsResult(GpsStatus.cached, savedPosition);
-    }
-    return const GpsResult(GpsStatus.serviceDisabled);
+    return searchLastPosition(GpsStatus.serviceDisabled);
   }
   
   var permission = await Geolocator.checkPermission();
 
   if (permission == LocationPermission.deniedForever) {
-    final PositionGPS? savedPosition = await loadPosition();
-    if (savedPosition != null) {
-      return GpsResult(GpsStatus.cached, savedPosition);
-    }
-    return const GpsResult(GpsStatus.deniedForever);
+    return searchLastPosition(GpsStatus.deniedForever);
   }
 
   if (permission == LocationPermission.denied) {
     permission = await Geolocator.requestPermission();
     if (permission == LocationPermission.deniedForever) {
-      final PositionGPS? savedPosition = await loadPosition();
-      if (savedPosition != null) {
-        return GpsResult(GpsStatus.cached, savedPosition);
-      }
-      return const GpsResult(GpsStatus.deniedForever);
+      return searchLastPosition(GpsStatus.deniedForever);
     }
     if (permission == LocationPermission.denied) {
-      final PositionGPS? savedPosition = await loadPosition();
-      if (savedPosition != null) {
-        return GpsResult(GpsStatus.cached, savedPosition);
-      }
-      return const GpsResult(GpsStatus.denied);
+      return searchLastPosition(GpsStatus.denied);
     }
   }
 
@@ -69,6 +61,6 @@ Future<GpsResult> readGps() async {
     return GpsResult(GpsStatus.ok, positionGPS);
   } 
   catch (e) {
-    return const GpsResult(GpsStatus.error);
+    return searchLastPosition(GpsStatus.error);
   }
 }
