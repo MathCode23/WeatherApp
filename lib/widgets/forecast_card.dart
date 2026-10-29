@@ -5,6 +5,7 @@ import 'package:weather_app/services/weather_api.dart';
 import 'package:weather_app/widgets/weather_card.dart';
 import 'package:weather_app/widgets/error_card.dart';
 
+// The ForecastCard widget displays the weather forecast for a specific place.
 class ForecastCard extends StatefulWidget {
   final Place place;
   final bool useCelsius;

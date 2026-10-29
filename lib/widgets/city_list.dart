@@ -3,6 +3,7 @@ import 'package:weather_app/models/place.dart';
 import 'package:weather_app/services/geocoding_api.dart';
 import 'package:weather_app/widgets/error_card.dart';
 
+// The CityList widget displays a list of cities based on a search query.
 class CityList extends StatefulWidget {
   final String query;
 
@@ -21,6 +22,7 @@ class _CityListState extends State<CityList> {
     _citiesFuture = widget.query.isNotEmpty ? searchCities(widget.query) : Future.value(<Place>[]);
   }
 
+  // Function to refresh the list of cities based on the current query.
   void _refreshCities() {
     setState(() {
       _citiesFuture = searchCities(widget.query);

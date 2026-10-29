@@ -6,6 +6,8 @@ import 'package:weather_app/widgets/forecast_card.dart';
 import 'package:weather_app/models/position_gps.dart';
 import 'package:weather_app/widgets/error_card.dart';
 
+// The PositionCard widget displays the user's current GPS position and its corresponding weather forecast.
+// It handles various GPS statuses and provides appropriate feedback to the user, including error messages and refresh options.
 class PositionCard extends StatefulWidget {
   final bool useCelsius;
 
@@ -24,6 +26,7 @@ class _PositionCardState extends State<PositionCard> {
     _gpsFuture = readGps();
   }
 
+  // Function to refresh the GPS position by re-reading it and updating the state.
   void _refreshGps() {
     setState(() {
       _gpsFuture = readGps();

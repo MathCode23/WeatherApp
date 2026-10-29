@@ -2,8 +2,16 @@ import 'package:geolocator/geolocator.dart';
 import 'package:weather_app/models/position_gps.dart';
 import 'package:weather_app/services/storage_position.dart';
 
+// GpsStatus is an enum that represents the status of the GPS.
+// ok if the GPS is working and the position is available.
+// serviceDisabled if the GPS service is disabled on the device.
+// denied if the user has denied the permission to access the GPS.
+// deniedForever if the user has denied the permission to access the GPS and selected "Don't ask again".
+// error if an error occurred while trying to access the GPS.
+// cached if the GPS is not available but a last known position is available.
 enum GpsStatus { ok, serviceDisabled, denied, deniedForever, error, cached }
 
+// GpsResult is a class that represents the result of a GPS request.
 class GpsResult {
   final GpsStatus status;
   final PositionGPS? position; // null unless status == ok
@@ -11,6 +19,7 @@ class GpsResult {
   const GpsResult(this.status, [this.position]);
 }
 
+// Function to search for the last known position in storage if the GPS is not available.
 Future<GpsResult> searchLastPosition(GpsStatus status) async {
   final PositionGPS? savedPosition = await loadPosition();
   if (savedPosition != null) {
@@ -19,6 +28,7 @@ Future<GpsResult> searchLastPosition(GpsStatus status) async {
   return GpsResult(status);
 }
 
+// Function to read the current GPS position of the device.
 Future<GpsResult> readGps() async {
   if (!await Geolocator.isLocationServiceEnabled()) {
     return searchLastPosition(GpsStatus.serviceDisabled);

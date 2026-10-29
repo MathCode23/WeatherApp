@@ -2,6 +2,7 @@ import 'package:weather_app/models/place.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
+// Function to search for cities using the Geocoding API.
 Future<List<Place>> searchCities(String name) async {
   // Exemple URL : https://geocoding-api.open-meteo.com/v1/search?name=Saint-Etienne&count=10&
   final uri = Uri.https("geocoding-api.open-meteo.com", "/v1/search", {
