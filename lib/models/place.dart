@@ -1,3 +1,4 @@
+// A class representing a geographical place with a name and coordinates.
 class Place {
   final String name;
   final double latitude;
@@ -22,4 +23,5 @@ class Place {
   );
 }
 
+// A constant representing the initial place, Saint-Etienne.
 final saintEtienne = Place(name: 'Saint-Etienne', latitude: 45.43, longitude: 4.39);
