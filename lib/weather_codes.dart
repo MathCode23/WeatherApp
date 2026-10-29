@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+// This functions returns a description of the weather based on the provided weather code.
 String describeWeather(int code) {
   return switch (code) {
     0 => "Ciel dégagé",
@@ -35,8 +36,10 @@ String describeWeather(int code) {
   };
 }
 
+// Size by default for weather icons.
 const double size = 50.0;
 
+// This function returns an appropriate weather icon based on the provided weather code.
 Icon getWeatherIcon(int code) {
   return switch (code) {
     0 => const Icon(Icons.wb_sunny, color: Colors.amber, size: size),              // Ciel dégagé
