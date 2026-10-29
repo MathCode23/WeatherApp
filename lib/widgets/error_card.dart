@@ -4,7 +4,7 @@ class ErrorCard extends StatelessWidget {
   final Icon leading;
   final Text title;
   final Text subtitle;
-  final IconButton trailing;
+  final Widget trailing;
 
   const ErrorCard({ super.key, required this.leading, required this.title, required this.subtitle, required this.trailing });
 
