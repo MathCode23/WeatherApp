@@ -30,6 +30,11 @@ flutter pub get
 
 ## 3. Run the application
 
+We can analyze the code with this command.
+```powershell
+flutter analyze
+```
+
 ### From VS Code
 
 1. Click the **device selector** at the bottom right of the window (or `Ctrl + Shift + P` then `Flutter: Select Device`).
