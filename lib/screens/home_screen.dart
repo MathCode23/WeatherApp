@@ -5,6 +5,7 @@ import 'package:weather_app/models/place.dart';
 import 'package:weather_app/screens/settings_screen.dart';
 import 'package:weather_app/services/storage.dart';
 import 'package:weather_app/services/position_gps.dart';
+import 'package:weather_app/widgets/position_card.dart';
 
 class HomeScreen extends StatefulWidget {
 
@@ -85,7 +86,14 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ]
         ),
-      body: WeatherList(places: places, useCelsius: useCelsius),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            PositionCard(position: gpsResult?.position, useCelsius: useCelsius),
+            WeatherList(places: places, useCelsius: useCelsius),
+          ]
+        )
+      ),
     );
   }
 }
