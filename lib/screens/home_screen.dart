@@ -3,7 +3,7 @@ import 'package:weather_app/data/demo_data.dart';
 import 'package:weather_app/widgets/weather_list.dart';
 import 'package:weather_app/models/place.dart';
 import 'package:weather_app/screens/settings_screen.dart';
-import 'package:weather_app/services/storage.dart';
+import 'package:weather_app/services/storage_places.dart';
 import 'package:weather_app/services/position_gps.dart';
 import 'package:weather_app/widgets/position_card.dart';
 

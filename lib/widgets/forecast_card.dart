@@ -3,6 +3,7 @@ import 'package:weather_app/models/forecast.dart';
 import 'package:weather_app/models/place.dart';
 import 'package:weather_app/services/weather_api.dart';
 import 'package:weather_app/widgets/weather_card.dart';
+import 'package:weather_app/widgets/error_card.dart';
 
 class ForecastCard extends StatefulWidget {
   final Place place;
@@ -23,6 +24,12 @@ class _ForecastCardState extends State<ForecastCard> {
     _forecastFuture = fetchForecast(widget.place);
   }
 
+  void _refreshForecast() {
+    setState(() {
+      _forecastFuture = fetchForecast(widget.place);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<Forecast>(
@@ -30,14 +37,13 @@ class _ForecastCardState extends State<ForecastCard> {
       builder: (context, snapshot) {
         // 1. The Future failed
         if (snapshot.hasError) {
-          return Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: ListTile(
-                leading: Icon(Icons.wifi_off, color: Colors.red),
-                title: Text('Impossible de récupérer les données météo pour ${widget.place.name}.'),
-                subtitle: Text('Vérifiez votre connexion internet et réessayez.'),
-              ),
+          return ErrorCard(
+            leading: Icon(Icons.wifi_off, color: Colors.red),
+            title: Text('Impossible de récupérer les données météo pour ${widget.place.name}.'),
+            subtitle: Text('Vérifiez votre connexion internet et réessayez.'),
+            trailing: IconButton(
+              icon: Icon(Icons.refresh),
+              onPressed: _refreshForecast,
             ),
           );
         }
