@@ -4,6 +4,7 @@ import 'package:weather_app/services/position_gps.dart';
 import 'package:weather_app/models/place.dart';
 import 'package:weather_app/widgets/forecast_card.dart';
 import 'package:weather_app/models/position_gps.dart';
+import 'package:weather_app/widgets/error_card.dart';
 
 class PositionCard extends StatefulWidget {
   final PositionGPS? position;
@@ -37,18 +38,13 @@ class _PositionCardState extends State<PositionCard> {
       builder: (context, snapshot) {
         // 1. The Future failed
         if (snapshot.hasError) {
-          return Card(
-            child: Padding(
-              padding: EdgeInsets.all(16.0),
-              child: ListTile(
-                leading: Icon(Icons.wifi_off, color: Colors.red),
-                title: Text('Impossible de récupérer votre position GPS.'),
-                subtitle: Text('Une erreur est survenue lors de la lecture de votre position.'),
-                trailing: IconButton(
-                  icon: Icon(Icons.refresh),
-                  onPressed: _refreshGps,
-                ),
-              ),
+          return ErrorCard(
+            leading: Icon(Icons.wifi_off, color: Colors.red),
+            title: Text('Impossible de récupérer votre position GPS.'),
+            subtitle: Text('Une erreur est survenue lors de la lecture de votre position.'),
+            trailing: IconButton(
+              icon: Icon(Icons.refresh),
+              onPressed: _refreshGps,
             ),
           );
         }
@@ -63,78 +59,63 @@ class _PositionCardState extends State<PositionCard> {
             final PositionGPS currentPosition = gpsResult.position!;
             final Place currentPlace = Place(name: 'Ma position', latitude: currentPosition.latitude, longitude: currentPosition.longitude);
             return ForecastCard(place: currentPlace, useCelsius: widget.useCelsius);
-          case GpsStatus.serviceDisabled:
-            return Card(
-              child: Padding(
-                padding: EdgeInsets.all(16.0),
-                child: ListTile(
-                  leading: Icon(Icons.gps_off, color: Colors.red),
-                  title: Text('GPS désactivé : aucune position enregistrée.'),
-                  subtitle: Text('Veuillez activer le service de localisation dans les paramètres de votre appareil.'),
-                  trailing: IconButton(
-                    icon: Icon(Icons.settings),
-                    onPressed: () async {
-                      await Geolocator.openLocationSettings();
-                    }
-                  ),
-                ),
-              ),
-            );
-          case GpsStatus.denied:
-            return Card(
-              child: Padding(
-                padding: EdgeInsets.all(16.0),
-                child: ListTile(
-                  leading: Icon(Icons.gps_off, color: Colors.red),
-                  title: Text('GPS indisponible : permission refusée.'),
-                  subtitle: Text('Veuillez autoriser l\'accès à la localisation dans les paramètres de votre appareil.'),
-                  trailing: IconButton(
-                    icon: Icon(Icons.maps_ugc),
-                    onPressed: _refreshGps,
-                  ),
-                ),
-              ),
-            );
-          case GpsStatus.deniedForever:
-            return Card(
-              child: Padding(
-                padding: EdgeInsets.all(16.0),
-                child: ListTile(
-                  leading: Icon(Icons.gps_off, color: Colors.red),
-                  title: Text('GPS indisponible : permission refusée définitivement.'),
-                  subtitle: Text('Veuillez autoriser l\'accès à la localisation dans les paramètres de votre appareil.'),
-                  trailing: IconButton(
-                    icon: Icon(Icons.settings),
-                    onPressed: () async {
-                      await Geolocator.openAppSettings();
-                    }
-                  ),
-                ),
-              ),
-            );
-          case GpsStatus.error:
-            return Card(
-              child: Padding(
-                padding: EdgeInsets.all(16.0),
-                child: ListTile(
-                  leading: Icon(Icons.error, color: Colors.red),
-                  title: Text('GPS indisponible : erreur inconnue.'),
-                  subtitle: Text('Une erreur est survenue lors de la récupération de votre position GPS.'),
-                  trailing: IconButton(
-                    icon: Icon(Icons.refresh),
-                    onPressed: _refreshGps,
-                  ),
-                ),
-              ),
-            );
+
           case GpsStatus.cached:
             final PositionGPS cachedPosition = gpsResult.position!;
             final date = cachedPosition.date;
             final hour = date.hour.toString().padLeft(2, '0');
             final minute = date.minute.toString().padLeft(2, '0');
             final time = '${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year} à $hour:$minute';
-            final Place cachedPlace = Place(name: 'Dernière position connue le $time (GPS indisponible)', latitude: cachedPosition.latitude, longitude: cachedPosition.longitude);
+            final Place cachedPlace = Place(name: 'Dernière position connue le $time (GPS indisponible).', latitude: cachedPosition.latitude, longitude: cachedPosition.longitude);
             return ForecastCard(place: cachedPlace, useCelsius: widget.useCelsius);
+
+          case GpsStatus.serviceDisabled:
+            return ErrorCard(
+              leading: Icon(Icons.gps_off, color: Colors.red),
+              title: Text('GPS désactivé : aucune position enregistrée.'),
+              subtitle: Text('Veuillez activer le service de localisation dans les paramètres de votre appareil.'),
+              trailing: IconButton(
+                icon: Icon(Icons.settings),
+                onPressed: () async {
+                  await Geolocator.openLocationSettings();
+                }
+              ) 
+            );
+
+          case GpsStatus.denied:
+            return ErrorCard(
+              leading: Icon(Icons.gps_off, color: Colors.red),
+              title: Text('GPS indisponible : permission refusée.'),
+              subtitle: Text('Veuillez autoriser l\'accès à la localisation dans les paramètres de votre appareil.'),
+              trailing: IconButton(
+                icon: Icon(Icons.maps_ugc),
+                onPressed: _refreshGps,
+              ),
+            );
+
+          case GpsStatus.deniedForever:
+            return ErrorCard(
+              leading: Icon(Icons.gps_off, color: Colors.red),
+              title: Text('GPS indisponible : permission refusée définitivement.'),
+              subtitle: Text('Veuillez autoriser l\'accès à la localisation dans les paramètres de votre appareil.'),
+              trailing: IconButton(
+                icon: Icon(Icons.settings),
+                onPressed: () async {
+                  await Geolocator.openAppSettings();
+                }
+              ),
+            );
+
+          case GpsStatus.error:
+            return ErrorCard(
+              leading: Icon(Icons.error, color: Colors.red),
+              title: Text('GPS indisponible : erreur inconnue.'),
+              subtitle: Text('Une erreur est survenue lors de la récupération de votre position GPS.'),
+              trailing: IconButton(
+                icon: Icon(Icons.refresh),
+                onPressed: _refreshGps,
+              ),
+            );
         }
       },
     );
