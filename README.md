@@ -14,7 +14,7 @@ This guide assumes that the following are already installed and configured:
 ## 1. Get the project
 
 ```powershell
-git clone https://devops.telecomste.fr/jullien.mathieu/weather_app.git
+git clone https://github.com/MathCode23/WeatherApp.git
 cd weather_app
 ```
 
